@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="card">
+    <h2>Create Account</h2>
+
+    {% for msg in get_flashed_messages() %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        <input type="text" name="fullname" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button class="btn">Sign Up</button>
+    </form>
+
+    <a href="/login">Already have an account?</a>
+</div>
+</body>
+<script>
+document.querySelectorAll(".card-box").forEach(card => {
+    card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.transform =
+            `rotateX(${-(y-rect.height/2)/15}deg)
+             rotateY(${(x-rect.width/2)/15}deg)
+             scale(1.08)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "scale(1)";
+    });
+});
+</script>
+
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card" style="width:90%;">
+    <h2>Student List</h2>
+
+    <table border="1" width="100%" cellpadding="8">
+        <tr>
+            <th>ID</th><th>Name</th><th>Age</th><th>Gender</th>
+            <th>Department</th><th>Email</th><th>Actions</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.age }}</td>
+            <td>{{ s.gender }}</td>
+            <td>{{ s.department }}</td>
+            <td>{{ s.email }}</td>
+            <td>
+                <a href="/edit-student/{{ s.id }}">Edit</a> |
+                <a href="/delete-student/{{ s.id }}"
+                   onclick="return confirm('Delete student?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/add-student">Add New Student</a>
+</div>
+
+</body>
+</html>

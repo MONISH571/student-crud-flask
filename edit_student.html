@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>Edit Student</h2>
+
+    <form method="POST">
+        <input name="name" value="{{ student.name }}" required>
+        <input type="number" name="age" value="{{ student.age }}" required>
+
+        <select name="gender">
+            <option selected>{{ student.gender }}</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <input type="date" name="dob" value="{{ student.dob }}" required>
+        <input name="department" value="{{ student.department }}" required>
+        <input name="institution" value="{{ student.institution }}" required>
+        <input type="email" name="email" value="{{ student.email }}" required>
+        <input name="phone" value="{{ student.phone }}" required>
+
+        <button class="btn">Update</button>
+    </form>
+
+    <a href="/students">Back</a>
+</div>
+
+</body>
+</html>

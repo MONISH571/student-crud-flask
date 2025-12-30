@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="dash_board">
+    <h2>Welcome, {{ username }} 👋</h2>
+
+    <div class="cards">
+        <div class="card-box">
+            <h3>➕ Add Student</h3>
+            <p>Create new student records</p>
+            <a href="#">Go</a>
+            <a href="/add-student">➕ Add Student</a>
+            
+
+        </div>
+
+        <div class="card-box">
+            <h3>📋 edit Students</h3>
+            <p>Manage student information</p>
+            <a href="/students">📋 View Students</a>
+            <a href="/students">Go</a>
+        </div>
+
+        <div class="card-box logout">
+            <h3>🚪 Logout</h3>
+            <p>End your session</p>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+<script>
+document.querySelectorAll(".card-box").forEach(card => {
+    card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.transform =
+            `rotateX(${-(y-rect.height/2)/15}deg)
+             rotateY(${(x-rect.width/2)/15}deg)
+             scale(1.08)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.transform = "scale(1)";
+    });
+});
+</script>
+
+</html>
